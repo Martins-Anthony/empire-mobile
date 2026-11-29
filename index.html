@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Empire" />
+    <title>Empire Mobile</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="topbar">
+          <div class="tb-group" id="tb-left">
+            <span id="tb-turn" class="tb-chip">Tour 1</span>
+            <span id="tb-era" class="tb-chip tb-chip-dim">Ère antique</span>
+          </div>
+          <div class="tb-group" id="tb-res">
+            <span class="tb-chip" id="tb-gold" title="Or">🪙 0</span>
+            <span class="tb-chip" id="tb-science" title="Science">🔬 0</span>
+            <button class="tb-chip tb-btn" id="btn-tech" title="Technologies">🌐</button>
+          </div>
+          <div class="tb-group" id="tb-right">
+            <button class="tb-chip tb-btn" id="btn-sound" title="Son">🔊</button>
+            <button class="tb-chip tb-btn" id="btn-menu" title="Menu">☰</button>
+          </div>
+        </div>
+
+        <canvas id="minimap" width="168" height="112"></canvas>
+
+        <div id="banner" class="hidden"></div>
+        <div id="toasts"></div>
+
+        <div id="panel" class="hidden"></div>
+        <div id="bottombar"></div>
+      </div>
+
+      <div id="screen-title">
+        <div class="title-inner">
+          <div class="logo-hex">⬢</div>
+          <h1 class="game-logo">EMPIRE<span>MOBILE</span></h1>
+          <p class="tagline">Bâtissez votre empire. Conquérez le monde. Solo, au creux de la main.</p>
+
+          <div id="newgame-form" class="hidden">
+            <input id="inp-name" type="text" maxlength="24" placeholder="Nom de votre empire" autocomplete="off" />
+            <div class="diff-row" id="diff-row">
+              <button class="diff-btn" data-diff="easy">Facile</button>
+              <button class="diff-btn selected" data-diff="normal">Normal</button>
+              <button class="diff-btn" data-diff="hard">Difficile</button>
+            </div>
+            <div class="form-row">
+              <button id="btn-start" class="btn btn-primary">Commencer la partie</button>
+              <button id="btn-cancel-form" class="btn btn-ghost">Retour</button>
+            </div>
+          </div>
+
+          <div id="title-menu">
+            <button id="btn-new" class="btn btn-primary">⚔ Nouvelle partie</button>
+            <button id="btn-continue" class="btn hidden">▶ Continuer</button>
+            <button id="btn-help" class="btn btn-ghost">❓ Comment jouer</button>
+          </div>
+
+          <p class="hint">Installez le jeu sur votre écran d'accueil pour y jouer hors-ligne.</p>
+        </div>
+      </div>
+
+      <div id="screen-over" class="hidden">
+        <div class="title-inner">
+          <h1 id="over-title" class="game-logo small">VICTOIRE</h1>
+          <p id="over-text" class="tagline"></p>
+          <div id="over-stats" class="over-stats"></div>
+          <button id="btn-again" class="btn btn-primary">🔁 Rejouer</button>
+          <button id="btn-title" class="btn btn-ghost">🏠 Menu principal</button>
+        </div>
+      </div>
+
+      <div id="modal" class="hidden">
+        <div id="modal-card">
+          <div id="modal-body"></div>
+          <button id="modal-close" class="btn btn-primary">Fermer</button>
+        </div>
+      </div>
+
+      <div id="ai-overlay" class="hidden"><div class="spinner"></div><span>Les autres civilisations jouent…</span></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
